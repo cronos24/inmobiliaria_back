@@ -1,0 +1,22 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('caracteristica_inmueble', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('inmueble_id')->constrained('inmuebles')->cascadeOnDelete();
+            $table->foreignId('caracteristica_id')->constrained('caracteristicas')->cascadeOnDelete();
+            $table->timestamps();
+            $table->unique(['inmueble_id', 'caracteristica_id']);
+        });
+    }
+    public function down(): void
+    {
+        Schema::dropIfExists('caracteristica_inmueble');
+    }
+};
